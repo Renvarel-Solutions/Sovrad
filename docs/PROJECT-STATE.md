@@ -82,6 +82,10 @@ and connected-consent intake retain their existing authority. See
 
 ## Remaining gates
 
+The [planning and visibility pilot](../PLAN.md#first-pilot) uses a separate Codex
+session. The native runner gates below apply to the option of running an agent
+inside Sovrad. The pilot can begin with a manual handoff and test report.
+
 Supported execution adapters, trusted live runtime-evidence integration and
 native agent connections remain gates. Local decision review, owner receipts
 and external host handoff do not satisfy them. Mobile layout provides no remote

@@ -8,6 +8,9 @@ and exact specification review. Apache-2.0. Early local preview.
 This preview has no connected agent execution or private-project import, and no
 pilot has been run.
 
+The [current milestone](PLAN.md#current-milestone--guide-one-project-from-idea-to-test-results)
+describes the guided design and visibility pilot for people who do not read code.
+
 ## Run on Windows
 
 Use Node.js 24, npm and Git. Open PowerShell in this source folder:
