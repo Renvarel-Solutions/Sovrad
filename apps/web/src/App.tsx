@@ -17,8 +17,9 @@ import {DecisionCenter,type DecisionTarget} from './decisions/DecisionCenter';
 type View = 'workspace'|'overview'|'workflow'|'work'|'decisions';
 export default function App() {
   const [workspace,setWorkspace]=useState<WorkspaceResponse|null>(null);
-  const [projectId,setProjectId]=useState('sample-calculator');
-  const [view,setView]=useState<View>('workflow');
+  const [requestedProject]=useState(()=>new URLSearchParams(location.search).get('project'));
+  const [projectId,setProjectId]=useState(requestedProject||'sample-calculator');
+  const [view,setView]=useState<View>(requestedProject?'overview':'workflow');
   const [projectTab,setProjectTab]=useState<'overview'|'workflows'>('overview');
   const [detail,setDetail]=useState<WorkflowDetailResponse|null>(null);
   const [error,setError]=useState('');
@@ -194,7 +195,7 @@ export default function App() {
             <nav className="project-tabs" aria-label="Project views">
               <button className={view==='overview'&&projectTab==='overview'?'active':''} onClick={()=>{projectView('overview');setProjectTab('overview');}}>Overview</button>
               <button className={view==='workflow'||(view==='overview'&&projectTab==='workflows')?'active':''} onClick={()=>{projectView('overview');setProjectTab('workflows');}}>Workflows</button>
-              <button className={view==='work'?'active':''} onClick={()=>projectView('work')}>Work & results</button><button onClick={()=>{setView('decisions');setDecisionTarget({scope:{projectId}});}}>Decisions</button><button disabled title="Activity is not available yet">Activity</button>
+              <button className={view==='work'?'active':''} onClick={()=>projectView('work')}>Work & results</button><button onClick={()=>{setView('decisions');setDecisionTarget({scope:{projectId}});}}>Decisions</button>
             </nav>
           </div>
           <ProjectOverview key={`overview:${projectId}`} projectId={projectId} active={view==='overview'} workflowTab={projectTab==='workflows'}

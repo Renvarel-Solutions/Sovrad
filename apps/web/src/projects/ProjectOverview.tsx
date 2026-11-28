@@ -1,5 +1,6 @@
 import {useMemo,useState} from 'react';
 import type {DevelopmentState,OverviewFilter,ProjectItem,RegisteredProject} from '@renvarel/architect-core';
+import {ProjectGuide} from './ProjectGuide';
 import {useProjectOverview} from './useProjectOverview';
 import type {EditorTarget} from './ProjectEditor';
 import {verificationLabel} from '../workflows/WorkflowList';
@@ -23,6 +24,7 @@ export function ProjectOverview({projectId,active,workflowTab,refreshToken,onOpe
     {error&&<div className="error" role="alert">{error}{!unavailable&&<button className="secondary-button" onClick={()=>void load(Boolean(data?.page.nextCursor))}>Retry loading</button>}</div>}
     {unavailable&&<div className="empty-state"><h2>Project access removed</h2><p>Choose another project or update access in Manage projects. Unsaved drafts remain in this session.</p></div>}
     {project&&data&&<>
+      {active&&!workflowTab&&<ProjectGuide key={project.id} project={project} refreshToken={refreshToken} onOpen={id=>onOpen(id,data.workflows.find(w=>w.id===id)?.name??'Workflow',null)}/>}
       <div className="project-context"><span className="development-badge">{grantLabel(project)}</span><span className="verification-badge">Source {project.sourceState}</span>
         <span className="verification-badge">{verificationLabel(data.totals.verification)}</span>
         <button className="secondary-button" onClick={()=>onEdit({kind:'settings',project})}>Edit project</button></div>

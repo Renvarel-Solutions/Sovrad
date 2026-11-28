@@ -8,8 +8,9 @@ Codex working on? What has been tested on the version I am looking at?
 
 The current preview already displays workflow maps, step rules, notes, decision
 history and recorded evidence. Its calculator example lets the owner review and
-change a specification. The guided project setup, in-app screen prototype,
-real-project map and reports from an external Codex session are milestone work.
+change a specification. The project guide and interactive design review now use private, revisioned
+workflow records. Guided setup, mapping real source and receiving automatic
+progress reports from an external Codex session remain milestone work.
 See the [product decisions](DECISIONS.md) and [current capabilities](docs/PROJECT-STATE.md).
 
 ### The owner's path through a project

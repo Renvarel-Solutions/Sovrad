@@ -37,6 +37,8 @@ export const api={
   health:()=>request<{ok:boolean;mode:string;aiConfigured:boolean}>('/health'),
   workspace:(input:WorkspaceQuery={},signal?:AbortSignal)=>request<WorkspaceResponse>('/workspace'+query(input),{signal}),
   access:(input:AccessPreference)=>request<{access:AccessPreference}>('/workspace/access',postOptions(input)),
+  projectMaps:(id:string,signal?:AbortSignal)=>request<{workflows:Workflow[]}>(`/projects/${encodeURIComponent(id)}/workflows`,{signal}),
+  projectActivity:(projectId:string,afterSequence:number,signal?:AbortSignal)=>request<{events:{sequence:number;kind:string;time:string;detail:string}[];nextAfterSequence:number}>('/activity'+query({projectId,afterSequence,limit:50}),{signal}),
   createProject:(input:ProjectCreateInput)=>request<{project:RegisteredProject}>('/projects',postOptions(input)),
   settings:(id:string,input:ProjectSettingsInput)=>request<{project:RegisteredProject}>(`/projects/${encodeURIComponent(id)}/settings`,postOptions(input)),
   overview:(id:string,input:OverviewFilter={},signal?:AbortSignal)=>request<OverviewResponse>(`/projects/${encodeURIComponent(id)}/overview`+query(input),{signal}),

@@ -140,7 +140,7 @@ export type ProjectItemCreateInput = Omit<ProjectItem, 'id' | 'projectId'> & {
   clientRequestId: string; expectedMapRevision: number;
 };
 export type ProjectItemEditInput = Pick<ProjectItem, 'name' | 'description' | 'development'> & {expectedMapRevision: number};
-export type WorkflowCreateInput = Pick<Workflow, 'name' | 'description' | 'steps' | 'connections'> & {
+export type WorkflowCreateInput = Pick<Workflow, 'name' | 'description' | 'steps' | 'connections' | 'design'> & {
   clientRequestId: string; expectedMapRevision: number; itemId: string | null;
 };
 export type LayoutInput = {expectedLayoutRevision: number; positions: WorkflowLayout['positions']};
