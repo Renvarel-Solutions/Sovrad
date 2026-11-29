@@ -19,6 +19,8 @@ import type {ImplementationTask} from '../../runner/src/index.js';
 import {canonicalOverviewFilter, projectViewDigest, ProjectPagination, type ProjectCursorBinding} from './project-pagination.js';
 import {aggregateVerification} from './verification-projection.js';
 
+import {screenDesignSchema} from './screen-design.js';
+
 const identity = z.string().min(1).max(100);
 const revision = z.number().int().positive();
 const name = z.string().min(1).max(100).refine(value => value.trim().length > 0);
@@ -37,7 +39,7 @@ export const projectSchemas = {
   itemCreate: z.object({clientRequestId: z.string().uuid(), expectedMapRevision: revision, parentId: identity.nullable(),
     kind: z.enum(['module','feature','workflow']), name, description, development, workflowId: identity.nullable()}).strict(),
   itemEdit: z.object({expectedMapRevision: revision, name, description, development}).strict(),
-  workflow: z.object({clientRequestId: z.string().uuid(), expectedMapRevision: revision, itemId: identity.nullable(), name, description,
+  workflow: z.object({clientRequestId: z.string().uuid(), expectedMapRevision: revision, itemId: identity.nullable(), name, description, design:screenDesignSchema.optional(),
     steps: z.array(step).min(1).max(100), connections: z.array(z.object({id: identity, source: identity, target: identity,
       label: z.string().max(100).optional()}).strict()).max(200)}).strict(),
   layout: z.object({expectedLayoutRevision: z.number().int().nonnegative(),
@@ -199,7 +201,7 @@ export class ProjectStore {
       const access = this.access();
       if (access.mode === 'selected') this.db.prepare('UPDATE workspace_access SET payload=? WHERE id=1')
         .run(JSON.stringify({...access,selectedProjectIds:[...access.selectedProjectIds,project.id]}));
-      this.audit(project.id,'created',{grant:project.grant});
+      this.audit(project.id,'created',{grant:project.grant,summaryVersion:1,detail:'Created '+project.name+'.'});
       return {project};
     });
     this.project(result.project.id);
@@ -239,10 +241,10 @@ export class ProjectStore {
     if (expected !== project.mapRevision) throw new ProjectError(409,'Stale map revision');
     return project;
   }
-  private changedMap(project: RegisteredProject): void {
+  private changedMap(project: RegisteredProject, detail:string, record:unknown): void {
     this.metadata({...project,mapRevision:project.mapRevision + 1});
     this.revokeLegacy(project.id);
-    this.audit(project.id,'map_changed',{mapRevision:project.mapRevision + 1});
+    this.audit(project.id,'map_changed',{mapRevision:project.mapRevision + 1,summaryVersion:1,detail,record});
   }
   saveItem(projectId: string, input: ProjectItemCreateInput | ProjectItemEditInput, itemId?: string): {item: ProjectItem} {
     this.project(projectId);
@@ -254,7 +256,7 @@ export class ProjectStore {
         if (!current) throw new ProjectError(404,'Item not found');
         const item = {...current,name:value.name,description:value.description,development:value.development};
         this.db.prepare('UPDATE project_items SET payload=? WHERE id=?').run(JSON.stringify(item),itemId);
-        this.changedMap(project);
+        this.changedMap(project,'Updated '+item.kind+' '+item.name+' ('+item.development+').',{previous:current,item});
         return {item};
       }).immediate();
     }
@@ -265,7 +267,7 @@ export class ProjectStore {
       if (value.workflowId && this.reader.workflow(value.workflowId)?.projectId !== projectId) throw new ProjectError(400,'Workflow must belong to this project');
       const item: ProjectItem = {id:randomUUID(),projectId,parentId:value.parentId,kind:value.kind,name:value.name,description:value.description,development:value.development,workflowId:value.workflowId};
       this.db.prepare('INSERT INTO project_items(id,project_id,parent_id,workflow_id,payload) VALUES (?,?,?,?,?)').run(item.id,projectId,item.parentId,item.workflowId,JSON.stringify(item));
-      this.changedMap(project);
+      this.changedMap(project,'Added '+item.kind+' '+item.name+'.',{item});
       return {item};
     });
   }
@@ -309,7 +311,9 @@ export class ProjectStore {
       const project = this.mapCurrent(projectId,value.expectedMapRevision);
       const item = value.itemId ? this.items(projectId).find(item => item.id === value.itemId) : null;
       if (value.itemId && (!item || item.workflowId)) throw new ProjectError(400,'Creation requires an unlinked item in this project');
-      const workflow: Workflow = {id:randomUUID(),projectId,name:value.name,description:value.description,revision:1,steps:value.steps,connections:value.connections};
+      const workflow: Workflow = {id:randomUUID(),projectId,name:value.name,description:value.description,revision:1,steps:value.steps,connections:value.connections,
+        ...(value.design ? {design:value.design} : {})};
+      if (workflow.design && !workflow.steps.some(s => s.id === workflow.design?.reviewStepId && s.rules.length)) throw new ProjectError(400,'Missing design review step');
       try { assertValidWorkflow(workflow); } catch { throw new ProjectError(400,'Invalid workflow graph'); }
       if (new Set(workflow.connections.map(edge => edge.id)).size !== workflow.connections.length) throw new ProjectError(400,'Repeated connection identity');
       if (workflow.steps.length > 1 && workflow.steps.some(step => !workflow.connections.some(edge => edge.source === step.id || edge.target === step.id))) throw new ProjectError(400,'Workflow nodes must have connected paths');
@@ -317,7 +321,7 @@ export class ProjectStore {
       this.db.prepare('INSERT INTO workflows(id,project_id,revision,payload) VALUES (?,?,?,?)').run(workflow.id,projectId,1,JSON.stringify(workflow));
       this.db.prepare('INSERT INTO workflow_revisions(workflow_id,revision,payload) VALUES (?,?,?)').run(workflow.id,1,JSON.stringify(workflow));
       if (item) this.db.prepare('UPDATE project_items SET workflow_id=?,payload=? WHERE id=?').run(workflow.id,JSON.stringify({...item,workflowId:workflow.id}),item.id);
-      this.changedMap(project);
+      this.changedMap(project,'Saved '+workflow.name+(workflow.design?' with design '+workflow.design.versionLabel:'')+'.',{workflowId:workflow.id,revision:1});
       return {workflow};
     });
   }

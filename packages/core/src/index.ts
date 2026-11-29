@@ -12,6 +12,21 @@ export type Step = {
   outputs?: string[];
   childWorkflowId?: string;
 };
+export type DesignReading = {
+  label: string; title: string; subtitle: string; value: string; detail: string; footnote: string;
+  icon: 'sun' | 'cloud' | 'rain' | 'none'; older: boolean;
+};
+export type DesignPage = {
+  id: string; title: string; message: string; reading?: DesignReading;
+  actions: {label: string; to: string}[]; after?: {milliseconds: number; to: string};
+};
+export type ScreenDesign = {
+  format: 1; title: string; versionLabel: string; reviewStepId: string;
+  fieldLabel: string; hint: string; start: string; noMatch: string;
+  matches: {value: string; to: string}[];
+  scenarios: {label: string; input: string; to: string; check: string}[];
+  pages: DesignPage[];
+};
 export type Connection = {id: string; source: string; target: string; label?: string};
 export type Workflow = {
   id: string;
@@ -19,6 +34,7 @@ export type Workflow = {
   name: string;
   description: string;
   revision: number;
+  design?: ScreenDesign;
   steps: Step[];
   connections: Connection[];
 };

@@ -1,0 +1,17 @@
+.sv-guide{background:#172536;color:#e9f0f5;border:1px solid #435569;border-radius:12px;padding:clamp(14px,2vw,25px);margin-bottom:18px;line-height:1.55;overflow-wrap:anywhere}
+.sv-guide h2,.sv-guide h3,.sv-guide h4{margin:0;color:inherit}.sv-guide>p,.sv-guide p{margin:6px 0 13px}.sv-guide time,.sv-guide>p{color:#c4d1db}
+.sv-nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}.sv-nav button,.sv-preview button{padding:8px 12px;border-radius:7px;font:inherit;cursor:pointer}
+.sv-nav button{border:1px solid #698093;background:#1a2c3b;color:#e8f4f2}.sv-nav button[aria-pressed=true]{background:#d4eee6;color:#173f3f}
+.sv-guide label{display:block;font-weight:600}.sv-guide input,.sv-guide select{display:block;width:min(100%,460px);background:#fff;color:#193339;border:1px solid #829898;border-radius:7px;padding:9px;font:inherit;margin:4px 0 12px}
+.sv-guide details{margin:8px 0}.sv-guide summary{cursor:pointer}.sv-guide ul{padding-left:24px}
+.sv-preview{background:#f6f6ef;color:#193c43;border-radius:12px;padding:clamp(15px,2.5vw,30px);margin:12px 0}
+.sv-preview-head{border-bottom:1px solid #c1d1ce;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding-bottom:10px;font-size:13px;color:#496164}
+.sv-preview-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(125px,1fr);gap:24px}.sv-preview h3,.sv-card h4{font:normal clamp(29px,3vw,42px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:0 0 14px}
+.sv-preview form{display:flex;align-items:end;gap:6px}.sv-preview form label{flex:1;min-width:0}.sv-preview form input{width:100%;margin:3px 0 0}.sv-preview button{background:#155a52;color:#fff;border:1px solid #155a52}
+.sv-hint{font-size:13px;color:#485e64}.sv-preview aside button,.sv-message button{display:block;width:100%;text-align:left;background:#f0f5ee;color:#17423c;border-color:#9eb9af;margin:5px 0}
+.sv-card{position:relative;padding:18px;border:1px solid #abc4c1;border-radius:12px;background:linear-gradient(120deg,#dff2e9,#c6e5ed);color:#163b43}
+.sv-card.sv-old{background:#eceee6}.sv-card h4{margin:4px 0}.sv-card strong{font-size:clamp(40px,5vw,66px);font-weight:500;letter-spacing:-.06em}.sv-card b,.sv-card footer{font-size:13px}
+.sv-card footer{border-top:1px solid #acc5c5;margin-top:12px;padding-top:8px}.sv-weather-icon{float:right;color:#976400;font-size:38px;line-height:1.7}
+.sv-message{background:#fff;border:1px solid #becfc9;border-radius:9px;padding:12px;margin:8px 0}
+.sv-decision{margin:16px 0 0}.sv-guide :focus-visible{outline:3px solid #559ce1;outline-offset:2px}
+@media(max-width:940px){.sv-preview-grid{grid-template-columns:1fr;gap:14px}.sv-preview aside button{width:auto;display:inline-block;margin:3px}.sv-guide .item-actions{flex-wrap:wrap}}

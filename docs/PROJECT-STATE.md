@@ -3,6 +3,22 @@
 Source status reviewed 2026-11-19 (package 0.1.0, schema 6).
 This record distinguishes source capability from executed verification.
 
+## Local planning and design pilot
+
+Opening a project shows Ask Sovrad, with saved capabilities, workflow rules,
+designs and project activity. A design is a bounded set of text, sample values
+and local screen transitions, stored with its workflow revision in private
+SQLite. The renderer supports a lookup and multiple linked screens. Previous
+specifications remain in workflow history. Work & results retains project notes.
+Reviewing a design uses the existing version-bound specification decision.
+
+The local Windows checks for this milestone passed 359 automated tests, 57
+browser journeys, type checking and the web build. They include persistence
+after reopening the database, hidden-project access checks and specification
+approval with execution disabled. The dependency audit returned zero known
+advisories at the time of this check. This covers the local planning pilot.
+The disconnected runner investigation and public deployment are separate.
+
 ## Current product scope
 
 The interface includes registered-project management, paginated overviews,
@@ -81,6 +97,10 @@ and connected-consent intake retain their existing authority. See
   remains disabled.
 
 ## Remaining gates
+
+The [planning and visibility pilot](../PLAN.md#first-pilot) uses a separate Codex
+session. The native runner gates below apply to the option of running an agent
+inside Sovrad. The pilot can begin with a manual handoff and test report.
 
 Supported execution adapters, trusted live runtime-evidence integration and
 native agent connections remain gates. Local decision review, owner receipts

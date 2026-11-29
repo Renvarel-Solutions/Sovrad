@@ -5,8 +5,17 @@
 A local visual workspace for registered projects, workflow maps, contextual notes
 and exact specification review. Apache-2.0. Early local preview.
 
-This preview has no connected agent execution or private-project import, and no
-pilot has been run.
+The local pilot supports project planning and saved interactive designs. Native
+agent execution and private source import remain gated.
+
+The [current milestone](PLAN.md#current-milestone--guide-one-project-from-idea-to-test-results)
+describes the guided design and visibility pilot for people who do not read code.
+
+Open a project and choose **Ask Sovrad** to read its saved purpose, workflow
+rules, designs and activity. Designs use local text, sample values and actions.
+Design review records a decision for the selected workflow revision. Code
+implementation requires a separate instruction. Work & results retains notes
+and test reports. A project link can include its local `?project=` identifier.
 
 ## Run on Windows
 
